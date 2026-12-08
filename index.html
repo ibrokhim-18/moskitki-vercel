@@ -3,170 +3,392 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>Moskitki.uz — Deraza ta'miri, chivin to‘rlari, jalyuzi, konditsionerlar, veb-sayt yaratish</title>
-  
-  <meta name="description" content="Toshkentda derivin to‘rlari, jalyuzi, konditsionerlar va veb-sayt yaratish. Bepul o‘lchov, 1 yil kafolat, 3 kundan boshlab tayyorlash. 8200 dan ortiq mamnun mijozlar." />
-  
-  <meta property="og:title" content="Moskitki.uz — Deraza ta'miri, chivin to‘rlari, jalyuzi, konditsionerlar, veb-sayt yaratish" />
-  <meta property="og:description" content="Toshkentda deraza ta'miri, chivin to‘rlari, jalyuzi, konditsionerlar, veb-sayt yaratish. Bepul o‘lchov, 1 yil kafolat." />
+  <meta name="color-scheme" content="light dark">
+  <title>Moskitki.uz — Deraza ta'miri, chivin to‘rlari, jalyuzi, konditsionerlar</title>
+  <meta name="description" content="Toshkentda deraza ta'miri, chivin to‘rlari, jalyuzi va konditsionerlar. Bepul o‘lchov, 1 yil kafolat, 3 kundan boshlab tayyorlash. 8200 dan ortiq mamnun mijozlar." />
+  <meta property="og:title" content="Moskitki.uz — Deraza ta'miri, chivin to‘rlari, jalyuzi, konditsionerlar" />
+  <meta property="og:description" content="Toshkentda deraza ta'miri, chivin to‘rlari, jalyuzi va konditsionerlar. Bepul o‘lchov, 1 yil kafolat." />
   <meta property="og:image" content="https://moskitki.uz/images/logo.webp" />
   <meta property="og:url" content="https://moskitki.uz/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Moskitki.uz — Deraza ta'miri, chivin to‘rlari, jalyuzi, konditsionerlar, veb-sayt yaratish" />
-  <meta name="twitter:description" content="Toshkentda deraza ta'miri, chivin to‘rlari, jalyuzi, konditsionerlar, veb-sayt yaratish." />
+  <meta name="twitter:title" content="Moskitki.uz — Deraza ta'miri, chivin to‘rlari, jalyuzi, konditsionerlar" />
+  <meta name="twitter:description" content="Toshkentda deraza ta'miri, chivin to‘rlari, jalyuzi va konditsionerlar." />
   <meta name="twitter:image" content="https://moskitki.uz/images/logo.webp" />
   <link rel="icon" type="image/webp" sizes="32x32" href="/images/logo.webp">
-  
+
+  <script>
+    // Тема до первой отрисовки — без FOUC
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {}
+    })();
+  </script>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"></noscript>
-  
+
   <style>
+    :root {
+      --bg: #f8faff;
+      --bg-section: #ffffff;
+      --bg-tint: #f2f7fe;
+      --bg-card: #f8fcff;
+      --bg-image: none; /* Светлая тема - без фона */
+
+      --text: #1e293b;
+      --text-secondary: #334155;
+      --text-muted: #4b5b6e;
+      --text-strong: #0b2b5c;
+      --text-on-dark: #ffffff;
+      --text-on-dark-muted: rgba(255,255,255,.7);
+
+      --border: #eaf1f9;
+      --border-soft: #e6edf5;
+      --border-input: #dce6f0;
+      --input-bg: #fafcff;
+
+      --header-bg: #0b2b5c;
+      --header-tag-bg: #1d3d72;
+      --accent: #f7b731;
+
+      --btn-bg: #f1f6fc;
+      --btn-hover: #e3edf9;
+      --btn-border-hover: #cbddee;
+      --btn-primary-bg: #0b2b5c;
+      --btn-primary-hover: #1a3d72;
+      --btn-primary-text: #ffffff;
+
+      --cta-border: #dbe7f2;
+      --cta-hover: #e9f0f8;
+
+      --subnote-border: #cddcec;
+      --image-placeholder: #dce6f0;
+      --verified: #0e7b3a;
+
+      --footer-bg: #061f41;
+      --footer-border: #1a3d72;
+      --review-text: #2d3a4f;
+
+      --shadow-card: rgba(11,43,92,.06);
+      --shadow-item: rgba(0,0,0,.05);
+      --focus-ring: rgba(11,43,92,.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0a0e1a; /* Темный фон */
+      --bg-section: rgba(16, 22, 35, 0.7); /* Полупрозрачные секции для фона */
+      --bg-tint: rgba(13, 18, 30, 0.6);
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --bg-image: url('/images/background.webp'); /* Фон с гор и космоса */
+
+      --text: #eef4ff;
+      --text-secondary: #b8c5d1;
+      --text-muted: rgba(255,255,255,0.6);
+      --text-strong: #ffffff;
+      --text-on-dark: #ffffff;
+      --text-on-dark-muted: rgba(255,255,255,.7);
+
+      --border: rgba(255,255,255,0.08);
+      --border-soft: rgba(255,255,255,0.05);
+      --border-input: rgba(255,255,255,0.1);
+      --input-bg: rgba(255,255,255,0.04);
+
+      --header-bg: rgba(7, 11, 23, 0.5);
+      --header-tag-bg: rgba(247, 183, 49, 0.15);
+      --accent: #f7b731;
+
+      --btn-bg: rgba(255,255,255,0.06);
+      --btn-hover: rgba(255,255,255,0.1);
+      --btn-border-hover: rgba(255,255,255,0.1);
+      --btn-primary-bg: #f7b731;
+      --btn-primary-hover: #ffcc5e;
+      --btn-primary-text: #0b1a2f;
+
+      --cta-border: rgba(255,255,255,0.08);
+      --cta-hover: rgba(255,255,255,0.1);
+
+      --subnote-border: rgba(255,255,255,0.1);
+      --image-placeholder: rgba(255,255,255,0.05);
+      --verified: #4ade80;
+
+      --footer-bg: rgba(7, 11, 23, 0.8);
+      --footer-border: rgba(255,255,255,0.05);
+      --review-text: #cbd5e1;
+
+      --shadow-card: rgba(0,0,0,.4);
+      --shadow-item: rgba(0,0,0,.4);
+      --focus-ring: rgba(247, 183, 49, 0.2);
+    }
+
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
-    body { background: #f8faff; color: #1e293b; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-    .header { background: #0b2b5c; color: #fff; padding: 16px 0; border-bottom: 3px solid #f7b731; }
-    .header .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .logo-area { display: flex; align-items: center; gap: 12px; }
-    .logo-text { font-weight: 700; font-size: 24px; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
-    .logo-text span { color: #f7b731; }
-    .logo-text img { height: 36px; width: auto; border-radius: 8px; }
     
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color .25s ease, color .25s ease;
+      min-height: 100vh;
+    }
+
+    /* Космический фон для темной темы */
+    .bg-fixed {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    [data-theme="dark"] .bg-fixed {
+      opacity: 1;
+    }
+    .bg-fixed::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 11, 23, 0.6); /* Затемнение фона для читаемости */
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+    /* ШАПКА */
+    .header { 
+      background: var(--header-bg); 
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text-on-dark); 
+      padding: 16px 0; 
+      border-bottom: 3px solid var(--accent); 
+      transition: background .3s;
+    }
+    .header .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .logo-area { display: flex; align-items: center; gap: 12px; }
+    .logo-text { font-weight: 700; font-size: 24px; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; color: var(--text-on-dark); text-decoration: none; }
+    .logo-text span { color: var(--accent); }
+    .logo-text img { height: 36px; width: auto; border-radius: 8px; }
+
     .lang-area { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .lang-hint { font-size: 13px; color: rgba(255,255,255,0.8); font-weight: 400; }
     .lang-switch { display: flex; gap: 8px; font-size: 14px; font-weight: 500; background: rgba(255,255,255,0.08); padding: 6px 14px; border-radius: 40px; align-items: center; }
     .lang-switch a { color: rgba(255,255,255,0.7); text-decoration: none; transition: .2s; display: flex; align-items: center; gap: 5px; font-size: 15px; cursor: pointer; }
     .lang-switch a.active { color: #fff; font-weight: 600; }
     .lang-switch a .flag { font-size: 20px; line-height: 1; }
-    .header-tag { font-size: 14px; background: #1d3d72; padding: 6px 14px; border-radius: 40px; display: inline-block; font-weight: 400; }
-    
-    .hero { padding: 40px 0 20px; background: #fff; border-bottom: 1px solid #e6edf5; }
-    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
-    .hero-left h1 { font-size: 38px; font-weight: 700; line-height: 1.2; color: #0b2b5c; }
-    .hero-left h1 i { color: #f7b731; margin-right: 8px; }
-    .hero-left p { font-size: 18px; color: #334155; margin: 16px 0 24px; max-width: 500px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px 20px; margin-top: 28px; }
-    .hero-btn { display: inline-flex; align-items: center; gap: 12px; background: #f1f6fc; padding: 14px 28px; border-radius: 60px; font-weight: 600; font-size: 16px; color: #0b2b5c; text-decoration: none; transition: .2s; border: 1px solid transparent; box-shadow: 0 2px 6px rgba(0,0,0,.02); flex: 1 0 auto; min-width: 180px; justify-content: center; cursor: default; }
-    .hero-btn i { font-size: 20px; color: #f7b731; }
-    .hero-btn:hover { background: #e3edf9; border-color: #cbddee; transform: translateY(-2px); }
-    
-    .hero-right { background: #f2f7fe; border-radius: 30px; padding: 28px 30px; box-shadow: 0 8px 20px rgba(11,43,92,.06); }
-    .hero-right .cta-line { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
-    .hero-right .cta-btn { display: inline-flex; align-items: center; gap: 12px; background: #fff; padding: 16px 20px; border-radius: 60px; font-weight: 600; font-size: 18px; color: #0b2b5c; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,.02); border: 1px solid #dbe7f2; transition: .2s; flex: 1 1 auto; justify-content: center; }
-    .hero-right .cta-btn i { font-size: 22px; color: #f7b731; }
-    .hero-right .cta-btn.telegram { background: #0b2b5c; color: #fff; border-color: #0b2b5c; }
-    .hero-right .cta-btn.telegram i { color: #f7b731; }
-    .hero-right .cta-btn.telegram:hover { background: #1a3d72; }
-    .hero-right .cta-btn:hover { background: #e9f0f8; }
-    
-    .hero-right .cta-btn.call-btn { text-align: left; justify-content: flex-start; padding: 12px 24px; }
-    .hero-right .cta-btn.call-btn i { font-size: 26px; }
-    .call-text { display: flex; flex-direction: column; line-height: 1.2; }
-    .call-sub { font-size: 13px; color: #6b7b8e; font-weight: 400; margin-bottom: 2px; }
-    .call-num { font-size: 20px; font-weight: 700; color: #0b2b5c; }
+    .header-tag { font-size: 14px; background: var(--header-tag-bg); color: var(--accent); border: 1px solid rgba(247, 183, 49, 0.2); padding: 6px 14px; border-radius: 40px; display: inline-block; font-weight: 400; }
 
-    .hero-right .subnote { margin-top: 16px; font-size: 14px; color: #4b5b6e; text-align: center; border-top: 1px dashed #cddcec; padding-top: 16px; }
+    .theme-toggle {
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: #fff;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      transition: .2s;
+      padding: 0;
+    }
+    .theme-toggle:hover { background: rgba(255,255,255,0.18); }
+
+    /* HERO */
+    .hero { padding: 40px 0 20px; background: transparent; text-align: center; }
+    .hero-left h1 { font-size: 38px; font-weight: 800; line-height: 1.2; color: var(--text-strong); margin-bottom: 16px; }
+    .hero-left h1 i { color: var(--accent); margin-right: 8px; }
+    .hero-left p { font-size: 18px; color: var(--text-secondary); margin: 0 auto 24px; max-width: 600px; }
     
-    .services { padding: 50px 0 30px; background: #fff; }
-    .services h2 { font-size: 30px; font-weight: 700; color: #0b2b5c; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
-    .services h2 i { color: #f7b731; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px 20px; margin-top: 28px; justify-content: center; }
+    .hero-btn { display: inline-flex; align-items: center; gap: 12px; background: var(--btn-bg); backdrop-filter: blur(10px); padding: 14px 28px; border-radius: 60px; font-weight: 600; font-size: 16px; color: var(--text-strong); text-decoration: none; transition: .2s; border: 1px solid var(--border); box-shadow: 0 2px 6px var(--shadow-card); flex: 1 0 auto; max-width: 240px; justify-content: center; cursor: default; }
+    .hero-btn i { font-size: 20px; color: var(--accent); }
+    .hero-btn:hover { background: var(--btn-hover); border-color: var(--btn-border-hover); transform: translateY(-2px); }
+
+    /* БЛОК РУКОВОДИТЕЛЯ */
+    .about-leader {
+      background: var(--bg-section);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 30px;
+      padding: 40px;
+      margin: 30px auto;
+      border: 1px solid var(--border);
+      max-width: 800px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      box-shadow: 0 10px 30px var(--shadow-card);
+      transition: .3s;
+    }
+    
+    /* Свечение вокруг фото руководителя (как на скрине) */
+    .leader-photo-wrap {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Само свечение */
+    .leader-photo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(247, 183, 49, 0.4) 0%, rgba(247, 183, 49, 0) 70%);
+      z-index: 0;
+    }
+    [data-theme="dark"] .leader-photo-wrap::before {
+      background: radial-gradient(circle, rgba(100, 200, 255, 0.5) 0%, rgba(100, 200, 255, 0) 70%);
+    }
+
+    .leader-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      z-index: 1;
+      background: #fff;
+      position: relative;
+    }
+
+    .leader-info h2 { font-size: 24px; color: var(--text-strong); margin-bottom: 4px; }
+    .leader-info .position { font-size: 16px; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+    .leader-info p { font-size: 15px; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; }
+    .leader-info .badge-dubai {
+      display: inline-block;
+      background: rgba(247, 183, 49, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(247, 183, 49, 0.3);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 20px;
+    }
+
+    @media(max-width: 700px) {
+      .about-leader { flex-direction: column; text-align: center; padding: 30px 20px; }
+      .leader-info p { margin: 0 auto 12px; }
+    }
+
+    /* ОСТАЛЬНЫЕ СЕКЦИИ */
+    .services { padding: 50px 0 30px; background: transparent; }
+    .services h2 { font-size: 30px; font-weight: 700; color: var(--text-strong); margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .services h2 i { color: var(--accent); }
     .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 12px; }
-    .service-item { background: #f8fcff; padding: 20px 16px 24px; border-radius: 20px; text-align: center; border: 1px solid #eaf1f9; transition: .2s; text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; }
-    .service-item:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,.05); }
-    .service-item img { width: 100%; height: 180px; object-fit: cover; border-radius: 16px; margin-bottom: 12px; background: #dce6f0; }
-    .service-item h3 { font-weight: 600; font-size: 18px; margin-bottom: 4px; }
-    .service-item p { font-size: 14px; color: #4b5b6e; margin-top: 6px; }
-    .service-item .view-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-weight: 600; font-size: 15px; color: #0b2b5c; border-bottom: 2px solid #f7b731; padding-bottom: 2px; transition: .2s; text-decoration: none; }
+    .service-item { background: var(--bg-section); backdrop-filter: blur(10px); padding: 20px 16px 24px; border-radius: 24px; text-align: center; border: 1px solid var(--border); transition: .2s; text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; box-shadow: 0 4px 15px var(--shadow-card); }
+    .service-item:hover { transform: translateY(-4px); box-shadow: 0 8px 25px var(--shadow-item); border-color: var(--accent); }
+    .service-item img { width: 100%; height: 180px; object-fit: cover; border-radius: 16px; margin-bottom: 12px; background: var(--image-placeholder); }
+    .service-item h3 { font-weight: 600; font-size: 18px; margin-bottom: 4px; color: var(--text-strong); }
+    .service-item p { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
+    .service-item .view-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-weight: 600; font-size: 15px; color: var(--text-strong); border-bottom: 2px solid var(--accent); padding-bottom: 2px; transition: .2s; text-decoration: none; }
     .service-item .view-link i { font-size: 14px; transition: transform .2s; }
-    .service-item .view-link:hover i { transform: translateX(4px); }
-    .service-item .view-link:hover { color: #f7b731; }
-    .more-link { display: inline-block; margin-top: 20px; font-weight: 600; color: #0b2b5c; text-decoration: none; border-bottom: 2px solid #f7b731; padding-bottom: 2px; }
-    .form-section { padding: 40px 0; background: #f2f7fe; }
-    .form-card { max-width: 700px; margin: 0 auto; background: #fff; padding: 40px 36px; border-radius: 36px; box-shadow: 0 12px 30px rgba(11,43,92,.06); }
-    .form-card h2 { font-size: 28px; font-weight: 700; color: #0b2b5c; margin-bottom: 8px; }
-    .form-card .sub { color: #4b5b6e; margin-bottom: 24px; }
+    .service-item:hover .view-link i { transform: translateX(4px); }
+    .service-item:hover .view-link { color: var(--accent); }
+
+    .form-section { padding: 40px 0; background: transparent; }
+    .form-card { max-width: 700px; margin: 0 auto; background: var(--bg-section); backdrop-filter: blur(16px); padding: 40px 36px; border-radius: 36px; box-shadow: 0 12px 30px var(--shadow-card); border: 1px solid var(--border); }
+    .form-card h2 { font-size: 28px; font-weight: 700; color: var(--text-strong); margin-bottom: 8px; }
+    .form-card .sub { color: var(--text-muted); margin-bottom: 24px; }
     .form-group { margin-bottom: 20px; }
-    .form-group label { font-weight: 500; display: block; margin-bottom: 6px; color: #1e293b; }
-    .form-group input, .form-group select { width: 100%; padding: 14px 18px; border: 1px solid #dce6f0; border-radius: 30px; font-size: 16px; background: #fafcff; transition: .2s; }
-    .form-group input:focus { border-color: #0b2b5c; outline: none; background: #fff; box-shadow: 0 0 0 4px rgba(11,43,92,.05); }
-    .form-btn { background: #0b2b5c; color: #fff; border: none; padding: 16px 32px; font-size: 18px; font-weight: 600; border-radius: 60px; width: 100%; cursor: pointer; transition: .2s; display: flex; align-items: center; justify-content: center; gap: 12px; }
-    .form-btn i { color: #f7b731; }
-    .form-btn:hover { background: #1a3d72; transform: scale(1.01); }
-    .form-agree { font-size: 13px; color: #6b7b8e; margin-top: 16px; text-align: center; }
-    .reviews { padding: 50px 0 30px; background: #fff; }
-    .reviews h2 { font-size: 30px; font-weight: 700; color: #0b2b5c; margin-bottom: 28px; }
+    .form-group label { font-weight: 500; display: block; margin-bottom: 6px; color: var(--text); }
+    .form-group input, .form-group select { width: 100%; padding: 14px 18px; border: 1px solid var(--border-input); border-radius: 30px; font-size: 16px; background: var(--input-bg); transition: .2s; color: var(--text); }
+    .form-group input:focus, .form-group select:focus { border-color: var(--accent); outline: none; background: var(--bg-section); box-shadow: 0 0 0 4px var(--focus-ring); }
+    .form-group select option { background: var(--bg); color: var(--text); }
+    .phone-input-wrap { display: flex; align-items: center; border: 1px solid var(--border-input); border-radius: 30px; background: var(--input-bg); padding: 0 18px; transition: .2s; }
+    .phone-input-wrap:focus-within { border-color: var(--accent); background: var(--bg-section); box-shadow: 0 0 0 4px var(--focus-ring); }
+    .phone-input-wrap .prefix { font-weight: 600; color: var(--text-strong); padding-right: 6px; }
+    .phone-input-wrap input { border: none; outline: none; background: transparent; width: 100%; padding: 14px 0; font-size: 16px; color: var(--text); }
+    .form-btn { background: var(--btn-primary-bg); color: var(--btn-primary-text); border: none; padding: 16px 32px; font-size: 18px; font-weight: 600; border-radius: 60px; width: 100%; cursor: pointer; transition: .2s; display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .form-btn i { color: var(--accent); }
+    [data-theme="dark"] .form-btn i { color: var(--btn-primary-text); }
+    .form-btn:hover { background: var(--btn-primary-hover); transform: scale(1.01); }
+    .form-agree { font-size: 13px; color: var(--text-muted); margin-top: 16px; text-align: center; }
+
+    .reviews { padding: 50px 0 30px; background: transparent; }
+    .reviews h2 { font-size: 30px; font-weight: 700; color: var(--text-strong); margin-bottom: 28px; text-align: center; }
+    .reviews h2 i { color: var(--accent); }
     .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
-    .review-card { background: #f8fcff; border-radius: 24px; padding: 24px 28px; border: 1px solid #eaf1f9; }
-    .review-card .stars { color: #f7b731; letter-spacing: 2px; font-size: 18px; }
-    .review-card .name { font-weight: 600; font-size: 18px; margin: 6px 0 4px; }
-    .review-card .text { color: #2d3a4f; line-height: 1.5; margin: 8px 0; }
-    .review-card .verified { color: #0e7b3a; font-size: 14px; font-weight: 500; }
+    .review-card { background: var(--bg-section); backdrop-filter: blur(10px); border-radius: 24px; padding: 24px 28px; border: 1px solid var(--border); box-shadow: 0 4px 15px var(--shadow-card); }
+    .review-card .stars { color: var(--accent); letter-spacing: 2px; font-size: 18px; }
+    .review-card .name { font-weight: 600; font-size: 18px; margin: 6px 0 4px; color: var(--text-strong); }
+    .review-card .text { color: var(--review-text); line-height: 1.5; margin: 8px 0; }
+    .review-card .verified { color: var(--verified); font-size: 14px; font-weight: 500; }
     .review-card .verified i { margin-right: 4px; }
-    .gallery { padding: 40px 0 30px; background: #f2f7fe; }
-    .gallery h2 { font-size: 30px; font-weight: 700; color: #0b2b5c; margin-bottom: 24px; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
-    .gallery-item { aspect-ratio: 1/1; border-radius: 24px; overflow: hidden; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.02); background: #dce6f0; display: flex; align-items: center; justify-content: center; transition: .2s; }
+
+    .gallery { padding: 40px 0 30px; background: transparent; }
+    .gallery h2 { font-size: 30px; font-weight: 700; color: var(--text-strong); margin-bottom: 24px; text-align: center; }
+    .gallery h2 i { color: var(--accent); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+    .gallery-item { aspect-ratio: 1/1; border-radius: 24px; overflow: hidden; border: 2px solid var(--bg-section); box-shadow: 0 4px 12px var(--shadow-card); background: var(--image-placeholder); display: flex; align-items: center; justify-content: center; transition: .2s; }
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .gallery-item:hover { transform: scale(1.03); box-shadow: 0 8px 20px rgba(0,0,0,.1); }
-    .why-us { padding: 50px 0 30px; background: #fff; }
-    .why-us h2 { font-size: 30px; font-weight: 700; color: #0b2b5c; margin-bottom: 30px; }
+    .gallery-item:hover { transform: scale(1.03); box-shadow: 0 8px 20px var(--shadow-item); }
+
+    .why-us { padding: 50px 0 30px; background: transparent; }
+    .why-us h2 { font-size: 30px; font-weight: 700; color: var(--text-strong); margin-bottom: 30px; text-align: center; }
+    .why-us h2 i { color: var(--accent); }
     .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
-    .why-item { background: #f8fcff; padding: 24px 20px; border-radius: 28px; border: 1px solid #eaf1f9; text-align: center; }
-    .why-item i { font-size: 32px; color: #f7b731; background: #eaf4ff; padding: 14px; border-radius: 20px; margin-bottom: 12px; }
-    .why-item h3 { font-weight: 700; font-size: 20px; margin-bottom: 4px; }
-    .why-item p { color: #4b5b6e; }
-    .cta-final { padding: 50px 0 30px; background: #0b2b5c; color: #fff; text-align: center; }
+    .why-item { background: var(--bg-section); backdrop-filter: blur(10px); padding: 24px 20px; border-radius: 28px; border: 1px solid var(--border); text-align: center; box-shadow: 0 4px 15px var(--shadow-card); }
+    .why-item i { font-size: 32px; color: var(--accent); background: var(--btn-bg); padding: 14px; border-radius: 20px; margin-bottom: 12px; }
+    .why-item h3 { font-weight: 700; font-size: 20px; margin-bottom: 4px; color: var(--text-strong); }
+    .why-item p { color: var(--text-muted); }
+
+    .cta-final { padding: 50px 0 30px; background: var(--btn-primary-bg); color: var(--btn-primary-text); text-align: center; border-radius: 40px; margin: 20px auto; max-width: 1200px; }
     .cta-final h2 { font-size: 34px; font-weight: 700; margin-bottom: 12px; }
     .cta-final p { font-size: 18px; opacity: .9; margin-bottom: 28px; }
     .cta-final .final-links { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
     .cta-final .final-links a { display: inline-flex; align-items: center; gap: 14px; background: #fff; color: #0b2b5c; padding: 16px 34px; border-radius: 60px; text-decoration: none; font-weight: 600; font-size: 20px; transition: .2s; }
-    .cta-final .final-links a i { color: #f7b731; font-size: 24px; }
-    .cta-final .final-links a.telegram { background: #f7b731; color: #0b2b5c; }
+    .cta-final .final-links a i { color: var(--accent); font-size: 24px; }
+    .cta-final .final-links a.telegram { background: var(--accent); color: #0b2b5c; }
     .cta-final .final-links a.telegram i { color: #0b2b5c; }
     .cta-final .final-links a:hover { transform: scale(1.04); box-shadow: 0 8px 20px rgba(0,0,0,.2); }
-    .footer .social-links { display: flex; gap: 16px; align-items: center; }
-    .footer .social-links a { color: rgba(255,255,255,0.7); font-size: 24px; transition: color 0.2s; text-decoration: none; }
-    .footer .social-links a:hover { color: #f7b731; }
-    .footer { background: #061f41; padding: 24px 0; color: rgba(255,255,255,.7); border-top: 1px solid #1a3d72; }
-    .footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+
+    /* ФУТЕР */
+    .footer { background: var(--footer-bg); backdrop-filter: blur(8px); padding: 24px 0; color: var(--text-on-dark-muted); border-top: 1px solid var(--footer-border); margin-top: 40px; }
+    .footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
     .footer .copy { font-size: 14px; }
-    .footer .footer-logo { color: #fff; font-weight: 600; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+    .footer .footer-logo { color: #fff; font-weight: 600; font-size: 18px; display: flex; align-items: center; gap: 8px; text-decoration: none; }
     .footer .footer-logo img { height: 28px; width: auto; border-radius: 6px; }
-    
-    @media(max-width:900px){ .hero-grid { grid-template-columns: 1fr; } .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media(max-width:600px){ 
-      .hero-left h1 { font-size: 28px; } 
-      .hero-actions { flex-direction: column; } 
-      .hero-right .cta-line { flex-direction: column; } 
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); } 
-      .form-card { padding: 28px 18px; } 
-      .cta-final h2 { font-size: 26px; } 
+    .footer .social-links { display: flex; gap: 16px; align-items: center; }
+    .footer .social-links a { color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.05); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 18px; transition: all 0.3s; text-decoration: none; border: 1px solid rgba(255,255,255,0.1); }
+    .footer .social-links a:hover { color: var(--accent); background: rgba(247, 183, 49, 0.15); border-color: var(--accent); transform: translateY(-3px); }
+
+    @media(max-width:900px){ .hero-left h1 { font-size: 32px; } }
+    @media(max-width:600px){
+      .hero-left h1 { font-size: 26px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .form-card { padding: 28px 18px; }
+      .cta-final h2 { font-size: 26px; }
       .lang-area { flex-direction: column; align-items: flex-end; gap: 6px; }
-      .lang-hint { font-size: 11px; }
-      .hero-right .cta-btn.call-btn { width: 100%; justify-content: center; text-align: center; }
-      .hero-right .call-text { align-items: center; }
+      .footer .container { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
 <body>
+  <!-- Космический фон для темной темы -->
+  <div class="bg-fixed"></div>
+
   <header class="header">
     <div class="container">
-      <div class="logo-area">
-        <div class="logo-text">
-          <img src="/images/logo.webp" width="36" height="36" alt="Логотип Moskitki.uz"> Moskitki.<span>uz</span>
-        </div>
-      </div>
-      
+      <a href="/" class="logo-text">
+        <img src="/images/logo.webp" width="36" height="36" alt="Moskitki.uz"> Moskitki.<span>uz</span>
+      </a>
+
       <div class="lang-area">
-        <span class="lang-hint">👉 Язык / Language:</span>
         <div class="lang-switch" id="langSwitcher">
           <a data-lang="ru"><span class="flag">🇷🇺</span> RU</a>
-          <a data-lang="uz" class="active"><span class="flag">🇺🇿</span> UZ</a>
+          <a data-lang="uz"><span class="flag">🇺🇿</span> UZ</a>
           <a data-lang="en"><span class="flag">🇬🇧</span> EN</a>
         </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
         <span class="header-tag" data-i18n="header-tag">Toshkent 2019 dan</span>
       </div>
-      
     </div>
   </header>
 
@@ -174,8 +396,8 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-left">
-          <h1><i class="fas fa-tools"></i> <span data-i18n="hero-title">Deraza ta'miri, chivin to‘rlari, jalyuzi, konditsionerlar, veb-sayt yaratish</span></h1>
-          <p data-i18n="hero-desc">Toshkentda deraza ta'miri, chivin to‘rlari, jalyuzi, konditsionerlar va veb-sayt yaratish. Bepul o‘lchov, 1 yil kafolat.</p>
+          <h1><i class="fas fa-tools"></i> <span data-i18n="hero-title">Deraza ta'miri, chivin to‘rlari, jalyuzi, konditsionerlar</span></h1>
+          <p data-i18n="hero-desc">Toshkentda deraza ta'miri, chivin to‘rlari, jalyuzi va konditsionerlar. Bepul o‘lchov, 1 yil kafolat.</p>
           <div class="hero-actions">
             <span class="hero-btn"><i class="fas fa-ruler"></i> <span data-i18n="hero-btn1">Bepul o‘lchov</span></span>
             <span class="hero-btn"><i class="fas fa-check-circle"></i> <span data-i18n="hero-btn2">1 yil kafolat</span></span>
@@ -183,70 +405,53 @@
             <span class="hero-btn"><i class="fas fa-user-friends"></i> <span data-i18n="hero-btn4">8200+ mijoz</span></span>
           </div>
         </div>
-        <div class="hero-right">
-          <div class="cta-line">
-            <a href="tel:+998990550660" class="cta-btn call-btn">
-              <i class="fas fa-phone-alt"></i>
-              <div class="call-text">
-                <span class="call-sub" data-i18n="call-sub">Qo'ng'iroq qilish uchun bosing</span>
-                <span class="call-num">+998 99 055 06 60</span>
-              </div>
-            </a>
-            <a href="https://t.me/moskitki_uz" class="cta-btn telegram" target="_blank" rel="noopener">
-              <i class="fab fa-telegram-plane"></i> 
-              <span data-i18n="telegram">Telegramda yozish</span>
-            </a>
-          </div>
-          <div class="subnote"><i class="fas fa-shield-alt" style="color:#0b2b5c;"></i> <span data-i18n="free-master">Ustaning bepul chiqishi</span></div>
-        </div>
       </div>
     </section>
+
+    <!-- БЛОК РУКОВОДИТЕЛЯ -->
+    <div class="container">
+      <div class="about-leader">
+        <div class="leader-photo-wrap">
+          <!-- Замени /images/leader.webp на реальное фото, если файл называется иначе -->
+          <img src="/images/leader.webp" alt="Руководитель" class="leader-photo" onerror="this.src='https://ui-avatars.com/api/?name=Иброхим+Азимбоев&background=0b2b5c&color=fff&size=140'">
+        </div>
+        <div class="leader-info">
+          <h2 data-i18n="leader-name">Иброхим Азимбоев</h2>
+          <div class="position" data-i18n="leader-position">Руководитель / Project Manager</div>
+          <p data-i18n="leader-desc">Более 5 лет работал в Дубае в должности Project Manager, управляя крупными проектами по созданию сайтов для международных компаний. Применили этот опыт в Узбекистане, чтобы предлагать клиентам качество на мировом уровне.</p>
+          <span class="badge-dubai" data-i18n="leader-badge">🇦🇪 Опыт работы в Дубае</span>
+        </div>
+      </div>
+    </div>
 
     <section class="services">
       <div class="container">
         <h2><i class="fas fa-boxes"></i> <span data-i18n="services-title">Bizning mahsulot va xizmatlar</span></h2>
         <div class="service-grid">
-          
-          <!-- 1. Ремонт окон (первый, без lazy) -->
           <a href="remont-okon.html" class="service-item">
             <img src="/images/remont-okon.webp" fetchpriority="high" width="300" height="180" alt="Deraza ta'miri">
             <h3 data-i18n="service4-title">Deraza ta'miri</h3>
             <p data-i18n="service4-desc">Sozlash, Aksessuarlarni almashtirish, mexanizmlar</p>
             <span class="view-link" data-i18n="view-service">Xizmatni ko‘rish →</span>
           </a>
-          
-          <!-- 2. Москитные сетки (второй, без lazy) -->
           <a href="moskitnye-setki.html" class="service-item">
             <img src="/images/setki.webp" fetchpriority="high" width="300" height="180" alt="Chivin to‘rlari">
             <h3 data-i18n="service1-title">Chivin to‘rlari</h3>
             <p data-i18n="service1-desc">Standart, Synax, Uni, Plise</p>
             <span class="view-link" data-i18n="view-product">Mahsulotni ko‘rish →</span>
           </a>
-          
-          <!-- 3. Жалюзи (третий, без lazy) -->
           <a href="zhalyuzi.html" class="service-item">
             <img src="/images/zhalyuzi.webp" fetchpriority="high" width="300" height="180" alt="Jalyuzi">
             <h3 data-i18n="service2-title">Jalyuzi</h3>
             <p data-i18n="service2-desc">Rollo, Plisse</p>
             <span class="view-link" data-i18n="view-product">Mahsulotni ko‘rish →</span>
           </a>
-          
-          <!-- 4. Кондиционеры (четвертый, lazy) -->
           <a href="konditsionery.html" class="service-item">
             <img src="/images/konditsioner.webp" loading="lazy" width="300" height="180" alt="Konditsionerlar">
             <h3 data-i18n="service3-title">Konditsionerlar</h3>
             <p data-i18n="service3-desc">O‘rnatish, Demontaj, Freon quyish</p>
             <span class="view-link" data-i18n="view-service">Xizmatni ko‘rish →</span>
           </a>
-          
-          <!-- 5. Создание сайтов (пятый, lazy) -->
-          <a href="sozdanie-saitov.html" class="service-item">
-            <img src="/images/sait.webp" loading="lazy" width="300" height="180" alt="Veb-sayt yaratish">
-            <h3 data-i18n="service5-title">Veb-sayt yaratish</h3>
-            <p data-i18n="service5-desc">Saytni qayta tuzish, Yangi yaratish</p>
-            <span class="view-link" data-i18n="view-service">Xizmatni ko‘rish →</span>
-          </a>
-          
         </div>
       </div>
     </section>
@@ -254,7 +459,7 @@
     <section class="form-section">
       <div class="container">
         <div class="form-card">
-          <h2><i class="fas fa-pencil-alt" style="color:#f7b731;"></i> <span data-i18n="form-title">Ariza qoldiring</span></h2>
+          <h2><i class="fas fa-pencil-alt" style="color:var(--accent);"></i> <span data-i18n="form-title">Ariza qoldiring</span></h2>
           <p class="sub" data-i18n="form-sub">15 daqiqa ichida qayta qo‘ng‘iroq qilamiz</p>
           <form id="orderForm">
             <div class="form-group">
@@ -264,7 +469,6 @@
                 <option value="Москитная сетка" data-i18n="form-opt2">Chivin to‘ri</option>
                 <option value="Жалюзи" data-i18n="form-opt4">Jalyuzi</option>
                 <option value="Монтаж, демонтаж и заправка кондиционера" data-i18n="form-opt1">Konditsionerni o‘rnatish, demontaj va freon quyish</option>
-                <option value="Создание сайта" data-i18n="form-opt5">Veb-sayt yaratish</option>
               </select>
             </div>
             <div class="form-group">
@@ -273,9 +477,9 @@
             </div>
             <div class="form-group">
               <label for="phoneInput" data-i18n="form-phone">Telefon raqam</label>
-              <div style="display: flex; align-items: center; border: 1px solid #dce6f0; border-radius: 30px; background: #fafcff; padding: 0 18px;">
-                <span style="font-weight: 600; color: #0b2b5c; padding-right: 6px;">+998</span>
-                <input type="tel" id="phoneInput" name="phone" placeholder="99 055 06 60" style="border: none; outline: none; background: transparent; width: 100%; padding: 14px 0; font-size: 16px;" required pattern="[0-9]{9}" maxlength="9" title="+998 dan keyin 9 ta raqam kiriting">
+              <div class="phone-input-wrap">
+                <span class="prefix">+998</span>
+                <input type="tel" id="phoneInput" name="phone" placeholder="99 055 06 60" required pattern="[0-9]{9}" maxlength="9" title="+998 dan keyin 9 ta raqam kiriting">
               </div>
             </div>
             <button type="submit" class="form-btn"><i class="fas fa-paper-plane"></i> <span data-i18n="form-submit">Arizani yuborish</span></button>
@@ -287,7 +491,7 @@
 
     <section class="reviews">
       <div class="container">
-        <h2><i class="fas fa-star" style="color:#f7b731;"></i> <span data-i18n="reviews-title">Sharhlar</span></h2>
+        <h2><i class="fas fa-star"></i> <span data-i18n="reviews-title">Sharhlar</span></h2>
         <div class="reviews-grid">
           <div class="review-card">
             <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
@@ -319,21 +523,20 @@
 
     <section class="gallery">
       <div class="container">
-        <h2><i class="fas fa-images" style="color:#f7b731;"></i> <span data-i18n="gallery-title">Bizning jamoa va ishlar</span></h2>
+        <h2><i class="fas fa-images"></i> <span data-i18n="gallery-title">Bizning jamoa va ishlar</span></h2>
         <div class="gallery-grid">
           <div class="gallery-item"><img src="/images/gallery-komanda.webp" loading="lazy" width="200" height="200" alt="Jamoa"></div>
           <div class="gallery-item"><img src="/images/gallery-setki.webp" loading="lazy" width="200" height="200" alt="To'rlar"></div>
           <div class="gallery-item"><img src="/images/gallery-montazh.webp" loading="lazy" width="200" height="200" alt="Montaj"></div>
           <div class="gallery-item"><img src="/images/gallery-zhalyuzi.webp" loading="lazy" width="200" height="200" alt="Jalyuzi"></div>
           <div class="gallery-item"><img src="/images/gallery-konditsionery.webp" loading="lazy" width="200" height="200" alt="Konditsionerlar"></div>
-          <div class="gallery-item"><img src="/images/gallery-sajty.webp" loading="lazy" width="200" height="200" alt="Saytlar"></div>
         </div>
       </div>
     </section>
 
     <section class="why-us">
       <div class="container">
-        <h2><i class="fas fa-medal" style="color:#f7b731;"></i> <span data-i18n="why-title">Nega biz</span></h2>
+        <h2><i class="fas fa-medal"></i> <span data-i18n="why-title">Nega biz</span></h2>
         <div class="why-grid">
           <div class="why-item"><i class="fas fa-industry"></i><h3 data-i18n="why1-title">O‘z ishlab chiqarish</h3><p data-i18n="why1-desc">Toshkentdagi o‘z ustaxonasi</p></div>
           <div class="why-item"><i class="fas fa-check-double"></i><h3 data-i18n="why2-title">Material sifat</h3><p data-i18n="why2-desc">Faqat tekshirilgan yetkazib beruvchilar</p></div>
@@ -343,47 +546,51 @@
       </div>
     </section>
 
-    <section class="cta-final">
-      <div class="container">
+    <div class="container">
+      <section class="cta-final">
         <h2 data-i18n="cta-title">Buyurtma berishga tayyormisiz?</h2>
         <p data-i18n="cta-desc">Qo‘ng‘iroq qiling yoki Telegramda yozing – barcha savollarga javob beramiz.</p>
         <div class="final-links">
           <a href="tel:+998990550660"><i class="fas fa-phone-alt"></i> +998 99 055 06 60</a>
           <a href="https://t.me/moskitki_uz" class="telegram" target="_blank" rel="noopener"><i class="fab fa-telegram-plane"></i> <span data-i18n="cta-telegram">Telegramda yozish</span></a>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">
     <div class="container">
-      <div class="footer-logo">
+      <a href="/" class="footer-logo">
         <img src="/images/logo.webp" loading="lazy" width="28" height="28" alt="Moskitki.uz"> Moskitki.uz
-      </div>
+      </a>
+      
+      <!-- СОЦСЕТИ -->
       <div class="social-links">
         <a href="https://t.me/moskitki_uz" target="_blank" rel="noopener" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
         <a href="https://instagram.com/moskitki.uz" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         <a href="https://wa.me/998990550660" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
         <a href="https://facebook.com/moskitki.uz" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
       </div>
+      
       <div class="copy">© 2019 – 2026 — Toshkent</div>
     </div>
   </footer>
 
   <script>
+    /* ============ ПЕРЕВОДЫ ============ */
     const translations = {
       ru: {
         "header-tag": "Ташкент с 2019",
-        "hero-title": "Ремонт окон, москитные сетки, жалюзи, кондиционеры, создание сайтов",
-        "hero-desc": "Ремонт окон, москитные сетки, жалюзи, кондиционеры и создание сайтов в Ташкенте. Бесплатный замер, гарантия 1 год.",
+        "hero-title": "Ремонт окон, москитные сетки, жалюзи, кондиционеры",
+        "hero-desc": "Ремонт окон, москитные сетки, жалюзи и кондиционеры в Ташкенте. Бесплатный замер, гарантия 1 год.",
         "hero-btn1": "Бесплатный замер",
         "hero-btn2": "Гарантия 1 год",
         "hero-btn3": "Изготовление за 3 дня",
         "hero-btn4": "8200+ клиентов",
-        "call-sub": "Нажмите чтобы позвонить",
-        "call": "Позвонить",
-        "telegram": "Написать в Telegram",
-        "free-master": "Бесплатный выезд мастера",
+        "leader-name": "Иброхим Азимбоев",
+        "leader-position": "Руководитель / Project Manager",
+        "leader-desc": "Более 5 лет работал в Дубае в должности Project Manager, управляя крупными проектами по созданию сайтов для международных компаний. Применили этот опыт в Узбекистане, чтобы предлагать клиентам качество на мировом уровне.",
+        "leader-badge": "🇦🇪 Опыт работы в Дубае",
         "services-title": "Наши продукты и сервисы",
         "service1-title": "Москитные сетки",
         "service1-desc": "Стандартные, Синакс, Уни, Плиссе",
@@ -393,8 +600,6 @@
         "service3-desc": "Монтаж, Демонтаж, Заправка фреона",
         "service4-title": "Ремонт окон",
         "service4-desc": "Регулировка, Замена фурнитуры, механизмов",
-        "service5-title": "Создание сайтов",
-        "service5-desc": "Помощь переделать сайт, Создать новый",
         "view-product": "Посмотреть товар →",
         "view-service": "Посмотреть услугу →",
         "form-title": "Оставьте заявку",
@@ -404,7 +609,6 @@
         "form-opt2": "Москитная сетка",
         "form-opt3": "Ремонт окон",
         "form-opt4": "Жалюзи",
-        "form-opt5": "Создание сайта",
         "form-name": "Ваше имя",
         "form-phone": "Номер телефона",
         "form-submit": "Отправить заявку",
@@ -435,16 +639,16 @@
       },
       uz: {
         "header-tag": "Toshkent 2019 dan",
-        "hero-title": "Deraza ta'miri, chivin to‘rlari, jalyuzi, konditsionerlar, veb-sayt yaratish",
-        "hero-desc": "Toshkentda deraza ta'miri, chivin to‘rlari, jalyuzi, konditsionerlar va veb-sayt yaratish. Bepul o‘lchov, 1 yil kafolat.",
+        "hero-title": "Deraza ta'miri, chivin to‘rlari, jalyuzi, konditsionerlar",
+        "hero-desc": "Toshkentda deraza ta'miri, chivin to‘rlari, jalyuzi va konditsionerlar. Bepul o‘lchov, 1 yil kafolat.",
         "hero-btn1": "Bepul o‘lchov",
         "hero-btn2": "1 yil kafolat",
         "hero-btn3": "3 kun ichida tayyor",
         "hero-btn4": "8200+ mijoz",
-        "call-sub": "Qo'ng'iroq qilish uchun bosing",
-        "call": "Qo‘ng‘iroq qilish",
-        "telegram": "Telegramda yozish",
-        "free-master": "Ustaning bepul chiqishi",
+        "leader-name": "Ibroxim Azimboyev",
+        "leader-position": "Rahbar / Project Manager",
+        "leader-desc": "5 yildan ortiq Dubayda Project Manager lavozimida ishlab, xalqaro kompaniyalar uchun sayt yaratish bo'yicha yirik loyihalarni boshqargan. Bu tajribani O'zbekistonda qo'llab, mijozlarga jahon darajasidagi sifatni taklif qilamiz.",
+        "leader-badge": "🇦🇪 Dubayda ish tajribasi",
         "services-title": "Bizning mahsulot va xizmatlar",
         "service1-title": "Chivin to‘rlari",
         "service1-desc": "Standart, Synax, Uni, Plise",
@@ -454,8 +658,6 @@
         "service3-desc": "O‘rnatish, Demontaj, Freon quyish",
         "service4-title": "Deraza ta'miri",
         "service4-desc": "Sozlash, Aksessuarlarni almashtirish, mexanizmlar",
-        "service5-title": "Veb-sayt yaratish",
-        "service5-desc": "Saytni qayta tuzish, Yangi yaratish",
         "view-product": "Mahsulotni ko‘rish →",
         "view-service": "Xizmatni ko‘rish →",
         "form-title": "Ariza qoldiring",
@@ -465,7 +667,6 @@
         "form-opt2": "Chivin to‘ri",
         "form-opt3": "Deraza ta'miri",
         "form-opt4": "Jalyuzi",
-        "form-opt5": "Veb-sayt yaratish",
         "form-name": "Ismingiz",
         "form-phone": "Telefon raqam",
         "form-submit": "Arizani yuborish",
@@ -496,16 +697,16 @@
       },
       en: {
         "header-tag": "Tashkent since 2019",
-        "hero-title": "Window repair, mosquito nets, blinds, air conditioners, website creation",
-        "hero-desc": "Window repair, mosquito nets, blinds, air conditioners, and website creation in Tashkent. Free measurement, 1 year warranty.",
+        "hero-title": "Window repair, mosquito nets, blinds, air conditioners",
+        "hero-desc": "Window repair, mosquito nets, blinds, and air conditioners in Tashkent. Free measurement, 1 year warranty.",
         "hero-btn1": "Free measurement",
         "hero-btn2": "1 year warranty",
         "hero-btn3": "Production in 3 days",
         "hero-btn4": "8200+ clients",
-        "call-sub": "Click to call",
-        "call": "Call",
-        "telegram": "Write to Telegram",
-        "free-master": "Free master visit",
+        "leader-name": "Ibrokhim Azimboev",
+        "leader-position": "Director / Project Manager",
+        "leader-desc": "Over 5 years of experience as a Project Manager in Dubai, managing large-scale website development projects for international companies. We apply this experience in Uzbekistan to offer clients world-class quality.",
+        "leader-badge": "🇦🇪 Experience working in Dubai",
         "services-title": "Our products and services",
         "service1-title": "Mosquito nets",
         "service1-desc": "Standard, Synax, Uni, Plise",
@@ -515,8 +716,6 @@
         "service3-desc": "Installation, Dismantling, Refrigerant charging",
         "service4-title": "Window repair",
         "service4-desc": "Adjustment, Replacement of fittings and mechanisms",
-        "service5-title": "Website creation",
-        "service5-desc": "Website redesign, Create a new one",
         "view-product": "View product →",
         "view-service": "View service →",
         "form-title": "Leave a request",
@@ -526,7 +725,6 @@
         "form-opt2": "Mosquito net",
         "form-opt3": "Window repair",
         "form-opt4": "Blinds",
-        "form-opt5": "Website creation",
         "form-name": "Your name",
         "form-phone": "Phone number",
         "form-submit": "Submit request",
@@ -557,35 +755,101 @@
       }
     };
 
-    let currentLang = 'uz';
-    function setLanguage(lang) {
+    /* ============ ЯЗЫК ============ */
+    const SUPPORTED_LANGS = ['uz', 'ru', 'en'];
+    const DEFAULT_LANG = 'uz';
+
+    function detectBrowserLang() {
+      const list = navigator.languages && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || DEFAULT_LANG];
+      for (const l of list) {
+        const short = String(l).slice(0, 2).toLowerCase();
+        if (SUPPORTED_LANGS.includes(short)) return short;
+      }
+      return DEFAULT_LANG;
+    }
+
+    let currentLang = DEFAULT_LANG;
+
+    function applyLanguage(lang) {
+      if (!SUPPORTED_LANGS.includes(lang)) lang = DEFAULT_LANG;
       currentLang = lang;
+      document.documentElement.lang = lang;
+
       document.querySelectorAll('.lang-switch a[data-lang]').forEach(el => {
         el.classList.toggle('active', el.dataset.lang === lang);
       });
+
+      const dict = translations[lang] || translations[DEFAULT_LANG];
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
-        if (translations[lang] && translations[lang][key]) {
-          el.textContent = translations[lang][key];
-        }
+        if (dict[key] != null) el.textContent = dict[key];
       });
-      localStorage.setItem('lang', lang);
     }
+
+    function selectLanguage(lang) {
+      applyLanguage(lang);
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+
     document.querySelectorAll('.lang-switch a[data-lang]').forEach(el => {
-      el.addEventListener('click', function(e) {
+      el.addEventListener('click', function (e) {
         e.preventDefault();
-        setLanguage(this.dataset.lang);
+        selectLanguage(this.dataset.lang);
       });
     });
-    
-    const savedLang = localStorage.getItem('lang') || 'uz';
-    setLanguage(savedLang);
 
-    document.getElementById('phoneInput')?.addEventListener('input', function(e) {
+    let savedLang = null;
+    try { savedLang = localStorage.getItem('lang'); } catch (e) {}
+    applyLanguage(savedLang || detectBrowserLang());
+
+    /* ============ ТЕМА ============ */
+    const themeToggle = document.getElementById('themeToggle');
+
+    function getEffectiveTheme() {
+      const cur = document.documentElement.dataset.theme;
+      if (cur === 'dark' || cur === 'light') return cur;
+      return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+      if (themeToggle) {
+        themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+        themeToggle.setAttribute('aria-label',
+          theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+    }
+
+    applyTheme(getEffectiveTheme());
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    }
+
+    // Реагируем на смену системной темы
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    const onSystemThemeChange = () => {
+      let hasManual = false;
+      try { hasManual = !!localStorage.getItem('theme'); } catch (e) {}
+      if (!hasManual) applyTheme(mq.matches ? 'dark' : 'light');
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onSystemThemeChange);
+    else if (mq.addListener) mq.addListener(onSystemThemeChange);
+
+    /* ============ ФОРМА ============ */
+    const phoneInput = document.getElementById('phoneInput');
+    phoneInput?.addEventListener('input', function () {
       this.value = this.value.replace(/\D/g, '').slice(0, 9);
     });
 
-    document.getElementById('orderForm')?.addEventListener('submit', async function(e) {
+    document.getElementById('orderForm')?.addEventListener('submit', async function (e) {
       e.preventDefault();
       const formData = new FormData(this);
       const data = {
@@ -603,7 +867,7 @@
         if (response.ok) {
           alert('✅ Заявка отправлена! Мы свяжемся с вами. / Ariza yuborildi! Biz siz bilan bog\'lanamiz.');
           this.reset();
-          document.getElementById('phoneInput').value = '';
+          phoneInput.value = '';
         } else {
           alert('❌ Ошибка: ' + (result.error || 'Неизвестная ошибка'));
         }
