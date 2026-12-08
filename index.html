@@ -38,7 +38,7 @@
       --bg-section: #ffffff;
       --bg-tint: #f2f7fe;
       --bg-card: #f8fcff;
-      --bg-image: none; /* Светлая тема - без фона */
+      --bg-image: none;
 
       --text: #1e293b;
       --text-secondary: #334155;
@@ -80,11 +80,11 @@
     }
 
     [data-theme="dark"] {
-      --bg: #0a0e1a; /* Темный фон */
-      --bg-section: rgba(16, 22, 35, 0.7); /* Полупрозрачные секции для фона */
+      --bg: #0a0e1a;
+      --bg-section: rgba(16, 22, 35, 0.7);
       --bg-tint: rgba(13, 18, 30, 0.6);
       --bg-card: rgba(255, 255, 255, 0.04);
-      --bg-image: url('/images/background.webp'); /* Фон с гор и космоса */
+      --bg-image: url('/images/background.webp');
 
       --text: #eef4ff;
       --text-secondary: #b8c5d1;
@@ -134,7 +134,6 @@
       min-height: 100vh;
     }
 
-    /* Космический фон для темной темы */
     .bg-fixed {
       position: fixed;
       inset: 0;
@@ -146,19 +145,17 @@
       opacity: 0;
       transition: opacity 0.5s ease;
     }
-    [data-theme="dark"] .bg-fixed {
-      opacity: 1;
-    }
+    [data-theme="dark"] .bg-fixed { opacity: 1; }
     .bg-fixed::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: rgba(7, 11, 23, 0.6); /* Затемнение фона для читаемости */
+      background: rgba(7, 11, 23, 0.6);
     }
 
     .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
 
-    /* ШАПКА */
+    /* ШАПКА - переделана */
     .header { 
       background: var(--header-bg); 
       backdrop-filter: blur(8px);
@@ -168,18 +165,45 @@
       border-bottom: 3px solid var(--accent); 
       transition: background .3s;
     }
-    .header .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .header .container { 
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      flex-wrap: wrap;
+      gap: 16px;
+    }
     .logo-area { display: flex; align-items: center; gap: 12px; }
     .logo-text { font-weight: 700; font-size: 24px; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; color: var(--text-on-dark); text-decoration: none; }
     .logo-text span { color: var(--accent); }
     .logo-text img { height: 36px; width: auto; border-radius: 8px; }
 
-    .lang-area { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    /* Контейнер для управления языком, тегом и темой */
+    .header-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between; /* Языки слева, тема справа */
+      flex: 1;
+      max-width: 500px; /* Чтобы не растягивалось сильно на десктопе */
+      margin-left: auto;
+    }
+    
     .lang-switch { display: flex; gap: 8px; font-size: 14px; font-weight: 500; background: rgba(255,255,255,0.08); padding: 6px 14px; border-radius: 40px; align-items: center; }
     .lang-switch a { color: rgba(255,255,255,0.7); text-decoration: none; transition: .2s; display: flex; align-items: center; gap: 5px; font-size: 15px; cursor: pointer; }
     .lang-switch a.active { color: #fff; font-weight: 600; }
     .lang-switch a .flag { font-size: 20px; line-height: 1; }
-    .header-tag { font-size: 14px; background: var(--header-tag-bg); color: var(--accent); border: 1px solid rgba(247, 183, 49, 0.2); padding: 6px 14px; border-radius: 40px; display: inline-block; font-weight: 400; }
+    
+    /* Ташкент с 2019 - ровно по центру */
+    .header-tag { 
+      font-size: 14px; 
+      background: var(--header-tag-bg); 
+      color: var(--accent); 
+      border: 1px solid rgba(247, 183, 49, 0.2); 
+      padding: 6px 14px; 
+      border-radius: 40px; 
+      display: inline-block; 
+      font-weight: 400;
+      text-align: center;
+    }
 
     .theme-toggle {
       background: rgba(255,255,255,0.08);
@@ -192,6 +216,7 @@
       display: flex; align-items: center; justify-content: center;
       transition: .2s;
       padding: 0;
+      flex-shrink: 0;
     }
     .theme-toggle:hover { background: rgba(255,255,255,0.18); }
 
@@ -201,8 +226,33 @@
     .hero-left h1 i { color: var(--accent); margin-right: 8px; }
     .hero-left p { font-size: 18px; color: var(--text-secondary); margin: 0 auto 24px; max-width: 600px; }
     
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px 20px; margin-top: 28px; justify-content: center; }
-    .hero-btn { display: inline-flex; align-items: center; gap: 12px; background: var(--btn-bg); backdrop-filter: blur(10px); padding: 14px 28px; border-radius: 60px; font-weight: 600; font-size: 16px; color: var(--text-strong); text-decoration: none; transition: .2s; border: 1px solid var(--border); box-shadow: 0 2px 6px var(--shadow-card); flex: 1 0 auto; max-width: 240px; justify-content: center; cursor: default; }
+    .hero-actions { 
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 14px 20px; 
+      margin-top: 28px; 
+      justify-content: center; /* Центрируем кнопки */
+    }
+    .hero-btn { 
+      display: inline-flex; 
+      align-items: center; 
+      gap: 12px; 
+      background: var(--btn-bg); 
+      backdrop-filter: blur(10px); 
+      padding: 14px 28px; 
+      border-radius: 60px; 
+      font-weight: 600; 
+      font-size: 16px; 
+      color: var(--text-strong); 
+      text-decoration: none; 
+      transition: .2s; 
+      border: 1px solid var(--border); 
+      box-shadow: 0 2px 6px var(--shadow-card); 
+      justify-content: center; /* Текст внутри кнопки по центру */
+      cursor: default; 
+      flex: 1 1 200px; /* Позволяет кнопкам быть гибкими */
+      max-width: 280px; /* Ограничиваем максимальную ширину */
+    }
     .hero-btn i { font-size: 20px; color: var(--accent); }
     .hero-btn:hover { background: var(--btn-hover); border-color: var(--btn-border-hover); transform: translateY(-2px); }
 
@@ -223,7 +273,6 @@
       transition: .3s;
     }
     
-    /* Свечение вокруг фото руководителя (как на скрине) */
     .leader-photo-wrap {
       position: relative;
       width: 140px;
@@ -234,7 +283,6 @@
       align-items: center;
       justify-content: center;
     }
-    /* Само свечение */
     .leader-photo-wrap::before {
       content: '';
       position: absolute;
@@ -270,11 +318,6 @@
       font-weight: 600;
       padding: 6px 16px;
       border-radius: 20px;
-    }
-
-    @media(max-width: 700px) {
-      .about-leader { flex-direction: column; text-align: center; padding: 30px 20px; }
-      .leader-info p { margin: 0 auto 12px; }
     }
 
     /* ОСТАЛЬНЫЕ СЕКЦИИ */
@@ -342,8 +385,30 @@
     .cta-final { padding: 50px 0 30px; background: var(--btn-primary-bg); color: var(--btn-primary-text); text-align: center; border-radius: 40px; margin: 20px auto; max-width: 1200px; }
     .cta-final h2 { font-size: 34px; font-weight: 700; margin-bottom: 12px; }
     .cta-final p { font-size: 18px; opacity: .9; margin-bottom: 28px; }
-    .cta-final .final-links { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
-    .cta-final .final-links a { display: inline-flex; align-items: center; gap: 14px; background: #fff; color: #0b2b5c; padding: 16px 34px; border-radius: 60px; text-decoration: none; font-weight: 600; font-size: 20px; transition: .2s; }
+    
+    /* Разделенные кнопки внизу */
+    .cta-final .final-links { 
+      display: flex; 
+      flex-direction: column; /* На телефоне друг под другом */
+      align-items: center; 
+      gap: 16px; 
+    }
+    .cta-final .final-links a { 
+      display: inline-flex; 
+      align-items: center; 
+      justify-content: center;
+      gap: 14px; 
+      background: #fff; 
+      color: #0b2b5c; 
+      padding: 16px 34px; 
+      border-radius: 60px; 
+      text-decoration: none; 
+      font-weight: 600; 
+      font-size: 20px; 
+      transition: .2s; 
+      width: 100%;
+      max-width: 320px;
+    }
     .cta-final .final-links a i { color: var(--accent); font-size: 24px; }
     .cta-final .final-links a.telegram { background: var(--accent); color: #0b2b5c; }
     .cta-final .final-links a.telegram i { color: #0b2b5c; }
@@ -359,19 +424,27 @@
     .footer .social-links a { color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.05); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 18px; transition: all 0.3s; text-decoration: none; border: 1px solid rgba(255,255,255,0.1); }
     .footer .social-links a:hover { color: var(--accent); background: rgba(247, 183, 49, 0.15); border-color: var(--accent); transform: translateY(-3px); }
 
-    @media(max-width:900px){ .hero-left h1 { font-size: 32px; } }
+    /* МЕДИА-ЗАПРОСЫ */
+    @media(min-width: 601px) {
+      .cta-final .final-links { flex-direction: row; justify-content: center; }
+    }
+    @media(max-width: 768px) {
+      .header .container { flex-direction: column; gap: 12px; }
+      .header-controls { flex-direction: row; width: 100%; max-width: none; margin: 0; }
+      .about-leader { flex-direction: column; text-align: center; padding: 30px 20px; }
+      .leader-info p { margin: 0 auto 12px; }
+      .hero-actions { flex-direction: column; align-items: center; width: 100%; }
+      .hero-btn { width: 100%; max-width: 320px; }
+    }
     @media(max-width:600px){
       .hero-left h1 { font-size: 26px; }
-      .hero-actions { flex-direction: column; align-items: stretch; }
       .form-card { padding: 28px 18px; }
       .cta-final h2 { font-size: 26px; }
-      .lang-area { flex-direction: column; align-items: flex-end; gap: 6px; }
       .footer .container { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
 <body>
-  <!-- Космический фон для темной темы -->
   <div class="bg-fixed"></div>
 
   <header class="header">
@@ -380,14 +453,19 @@
         <img src="/images/logo.webp" width="36" height="36" alt="Moskitki.uz"> Moskitki.<span>uz</span>
       </a>
 
-      <div class="lang-area">
+      <div class="header-controls">
+        <!-- Язык слева -->
         <div class="lang-switch" id="langSwitcher">
           <a data-lang="ru"><span class="flag">🇷🇺</span> RU</a>
           <a data-lang="uz"><span class="flag">🇺🇿</span> UZ</a>
           <a data-lang="en"><span class="flag">🇬🇧</span> EN</a>
         </div>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+        
+        <!-- Ташкент с 2019 по центру -->
         <span class="header-tag" data-i18n="header-tag">Toshkent 2019 dan</span>
+        
+        <!-- Тема справа -->
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
       </div>
     </div>
   </header>
@@ -408,17 +486,15 @@
       </div>
     </section>
 
-    <!-- БЛОК РУКОВОДИТЕЛЯ -->
     <div class="container">
       <div class="about-leader">
         <div class="leader-photo-wrap">
-          <!-- Замени /images/leader.webp на реальное фото, если файл называется иначе -->
           <img src="/images/leader.webp" alt="Руководитель" class="leader-photo" onerror="this.src='https://ui-avatars.com/api/?name=Иброхим+Азимбоев&background=0b2b5c&color=fff&size=140'">
         </div>
         <div class="leader-info">
           <h2 data-i18n="leader-name">Иброхим Азимбоев</h2>
           <div class="position" data-i18n="leader-position">Руководитель / Project Manager</div>
-          <p data-i18n="leader-desc">Более 5 лет работал в Дубае в должности Project Manager, управляя крупными проектами по созданию сайтов для международных компаний. Применили этот опыт в Узбекистане, чтобы предлагать клиентам качество на мировом уровне.</p>
+          <p data-i18n="leader-desc">Более 5 лет работал в Дубае в сфере управления проектами. Мы применили этот международный опыт в Узбекистане, чтобы предлагать клиентам сервис мирового уровня: от бесплатного замера до профессиональной установки и ремонта окон, москитных сеток, жалюзи и кондиционеров.</p>
           <span class="badge-dubai" data-i18n="leader-badge">🇦🇪 Опыт работы в Дубае</span>
         </div>
       </div>
@@ -473,7 +549,8 @@
             </div>
             <div class="form-group">
               <label for="nameInput" data-i18n="form-name">Ismingiz</label>
-              <input type="text" id="nameInput" name="name" placeholder="Ismingiz" required>
+              <!-- Добавлен data-i18n-placeholder для перевода плейсхолдера -->
+              <input type="text" id="nameInput" name="name" placeholder="Ismingiz" data-i18n-placeholder="form-name-ph" required>
             </div>
             <div class="form-group">
               <label for="phoneInput" data-i18n="form-phone">Telefon raqam</label>
@@ -564,7 +641,6 @@
         <img src="/images/logo.webp" loading="lazy" width="28" height="28" alt="Moskitki.uz"> Moskitki.uz
       </a>
       
-      <!-- СОЦСЕТИ -->
       <div class="social-links">
         <a href="https://t.me/moskitki_uz" target="_blank" rel="noopener" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
         <a href="https://instagram.com/moskitki.uz" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
@@ -589,7 +665,7 @@
         "hero-btn4": "8200+ клиентов",
         "leader-name": "Иброхим Азимбоев",
         "leader-position": "Руководитель / Project Manager",
-        "leader-desc": "Более 5 лет работал в Дубае в должности Project Manager, управляя крупными проектами по созданию сайтов для международных компаний. Применили этот опыт в Узбекистане, чтобы предлагать клиентам качество на мировом уровне.",
+        "leader-desc": "Более 5 лет работал в Дубае в сфере управления проектами. Мы применили этот международный опыт в Узбекистане, чтобы предлагать клиентам сервис мирового уровня: от бесплатного замера до профессиональной установки и ремонта окон, москитных сеток, жалюзи и кондиционеров.",
         "leader-badge": "🇦🇪 Опыт работы в Дубае",
         "services-title": "Наши продукты и сервисы",
         "service1-title": "Москитные сетки",
@@ -610,6 +686,7 @@
         "form-opt3": "Ремонт окон",
         "form-opt4": "Жалюзи",
         "form-name": "Ваше имя",
+        "form-name-ph": "Ваше имя", /* Перевод плейсхолдера */
         "form-phone": "Номер телефона",
         "form-submit": "Отправить заявку",
         "form-agree": "Нажимая кнопку, вы соглашаетесь с обработкой персональных данных",
@@ -647,7 +724,7 @@
         "hero-btn4": "8200+ mijoz",
         "leader-name": "Ibroxim Azimboyev",
         "leader-position": "Rahbar / Project Manager",
-        "leader-desc": "5 yildan ortiq Dubayda Project Manager lavozimida ishlab, xalqaro kompaniyalar uchun sayt yaratish bo'yicha yirik loyihalarni boshqargan. Bu tajribani O'zbekistonda qo'llab, mijozlarga jahon darajasidagi sifatni taklif qilamiz.",
+        "leader-desc": "5 yildan ortiq Dubayda loyihalarni boshqarish sohasida ishlagan. Ushbu xalqaro tajribani O'zbekistonda qo'llab, mijozlarimizga jahon darajasidagi xizmatni taklif qilamiz: bepul o'lchovdan tortib deraza ta'miri, chivin to'rlari, jalyuzi va konditsionerlarni professional o'rnatishgacha.",
         "leader-badge": "🇦🇪 Dubayda ish tajribasi",
         "services-title": "Bizning mahsulot va xizmatlar",
         "service1-title": "Chivin to‘rlari",
@@ -668,6 +745,7 @@
         "form-opt3": "Deraza ta'miri",
         "form-opt4": "Jalyuzi",
         "form-name": "Ismingiz",
+        "form-name-ph": "Ismingiz", /* Перевод плейсхолдера */
         "form-phone": "Telefon raqam",
         "form-submit": "Arizani yuborish",
         "form-agree": "Tugmani bosish orqali siz shaxsiy ma'lumotlarni qayta ishlashga rozilik bildirasiz",
@@ -705,7 +783,7 @@
         "hero-btn4": "8200+ clients",
         "leader-name": "Ibrokhim Azimboev",
         "leader-position": "Director / Project Manager",
-        "leader-desc": "Over 5 years of experience as a Project Manager in Dubai, managing large-scale website development projects for international companies. We apply this experience in Uzbekistan to offer clients world-class quality.",
+        "leader-desc": "Over 5 years of project management experience in Dubai. We applied this international experience in Uzbekistan to offer clients world-class service: from free measurement to professional installation and repair of windows, mosquito nets, blinds, and air conditioners.",
         "leader-badge": "🇦🇪 Experience working in Dubai",
         "services-title": "Our products and services",
         "service1-title": "Mosquito nets",
@@ -726,6 +804,7 @@
         "form-opt3": "Window repair",
         "form-opt4": "Blinds",
         "form-name": "Your name",
+        "form-name-ph": "Your name", /* Перевод плейсхолдера */
         "form-phone": "Phone number",
         "form-submit": "Submit request",
         "form-agree": "By clicking the button, you agree to the processing of personal data",
@@ -782,9 +861,17 @@
       });
 
       const dict = translations[lang] || translations[DEFAULT_LANG];
+      
+      // Перевод текста
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
         if (dict[key] != null) el.textContent = dict[key];
+      });
+
+      // Перевод плейсхолдеров (подсказок в полях ввода)
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (dict[key] != null) el.placeholder = dict[key];
       });
     }
 
@@ -833,7 +920,6 @@
       });
     }
 
-    // Реагируем на смену системной темы
     const mq = matchMedia('(prefers-color-scheme: dark)');
     const onSystemThemeChange = () => {
       let hasManual = false;
