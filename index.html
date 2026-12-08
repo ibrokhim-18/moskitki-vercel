@@ -155,7 +155,7 @@
 
     .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
 
-    /* ШАПКА - переделана */
+    /* ШАПКА */
     .header { 
       background: var(--header-bg); 
       backdrop-filter: blur(8px);
@@ -177,14 +177,14 @@
     .logo-text span { color: var(--accent); }
     .logo-text img { height: 36px; width: auto; border-radius: 8px; }
 
-    /* Контейнер для управления языком, тегом и темой */
     .header-controls {
       display: flex;
       align-items: center;
-      justify-content: space-between; /* Языки слева, тема справа */
+      justify-content: space-between;
       flex: 1;
-      max-width: 500px; /* Чтобы не растягивалось сильно на десктопе */
+      max-width: 500px;
       margin-left: auto;
+      gap: 12px;
     }
     
     .lang-switch { display: flex; gap: 8px; font-size: 14px; font-weight: 500; background: rgba(255,255,255,0.08); padding: 6px 14px; border-radius: 40px; align-items: center; }
@@ -192,7 +192,6 @@
     .lang-switch a.active { color: #fff; font-weight: 600; }
     .lang-switch a .flag { font-size: 20px; line-height: 1; }
     
-    /* Ташкент с 2019 - ровно по центру */
     .header-tag { 
       font-size: 14px; 
       background: var(--header-tag-bg); 
@@ -226,34 +225,34 @@
     .hero-left h1 i { color: var(--accent); margin-right: 8px; }
     .hero-left p { font-size: 18px; color: var(--text-secondary); margin: 0 auto 24px; max-width: 600px; }
     
+    /* СЕТКА ДЛЯ КНОПОК 2 НА 2 */
     .hero-actions { 
-      display: flex; 
-      flex-wrap: wrap; 
-      gap: 14px 20px; 
-      margin-top: 28px; 
-      justify-content: center; /* Центрируем кнопки */
+      display: grid; 
+      grid-template-columns: repeat(2, 1fr); /* Две колонки */
+      gap: 10px; /* Уменьшен отступ */
+      margin: 28px auto 0; 
+      max-width: 600px; /* Ограничиваем ширину, чтобы не были на весь экран */
     }
     .hero-btn { 
-      display: inline-flex; 
+      display: flex; 
       align-items: center; 
-      gap: 12px; 
+      justify-content: center;
+      gap: 8px; 
       background: var(--btn-bg); 
       backdrop-filter: blur(10px); 
-      padding: 14px 28px; 
+      padding: 10px 14px; /* Уменьшены отступы */
       border-radius: 60px; 
       font-weight: 600; 
-      font-size: 16px; 
+      font-size: 14px; /* Уменьшен шрифт */
       color: var(--text-strong); 
       text-decoration: none; 
       transition: .2s; 
       border: 1px solid var(--border); 
       box-shadow: 0 2px 6px var(--shadow-card); 
-      justify-content: center; /* Текст внутри кнопки по центру */
-      cursor: default; 
-      flex: 1 1 200px; /* Позволяет кнопкам быть гибкими */
-      max-width: 280px; /* Ограничиваем максимальную ширину */
+      text-align: center;
+      width: 100%;
     }
-    .hero-btn i { font-size: 20px; color: var(--accent); }
+    .hero-btn i { font-size: 16px; color: var(--accent); }
     .hero-btn:hover { background: var(--btn-hover); border-color: var(--btn-border-hover); transform: translateY(-2px); }
 
     /* БЛОК РУКОВОДИТЕЛЯ */
@@ -386,10 +385,9 @@
     .cta-final h2 { font-size: 34px; font-weight: 700; margin-bottom: 12px; }
     .cta-final p { font-size: 18px; opacity: .9; margin-bottom: 28px; }
     
-    /* Разделенные кнопки внизу */
     .cta-final .final-links { 
       display: flex; 
-      flex-direction: column; /* На телефоне друг под другом */
+      flex-direction: column;
       align-items: center; 
       gap: 16px; 
     }
@@ -398,7 +396,7 @@
       align-items: center; 
       justify-content: center;
       gap: 14px; 
-      background: #fff; 
+      background: #fff; /* Белый фон для всех кнопок */
       color: #0b2b5c; 
       padding: 16px 34px; 
       border-radius: 60px; 
@@ -409,9 +407,10 @@
       width: 100%;
       max-width: 320px;
     }
-    .cta-final .final-links a i { color: var(--accent); font-size: 24px; }
-    .cta-final .final-links a.telegram { background: var(--accent); color: #0b2b5c; }
-    .cta-final .final-links a.telegram i { color: #0b2b5c; }
+    .cta-final .final-links a i { color: var(--accent); font-size: 24px; } /* Иконка желтая */
+    
+    /* Убрали переопределение для телеграма, теперь он тоже белый */
+    
     .cta-final .final-links a:hover { transform: scale(1.04); box-shadow: 0 8px 20px rgba(0,0,0,.2); }
 
     /* ФУТЕР */
@@ -429,12 +428,38 @@
       .cta-final .final-links { flex-direction: row; justify-content: center; }
     }
     @media(max-width: 768px) {
-      .header .container { flex-direction: column; gap: 12px; }
-      .header-controls { flex-direction: row; width: 100%; max-width: none; margin: 0; }
+      /* Шапка на телефоне */
+      .header .container { 
+        flex-direction: column; 
+        gap: 12px; 
+      }
+      .header-controls {
+        flex-wrap: wrap; /* Позволяет переносить элементы */
+        justify-content: center; /* Центрируем */
+        width: 100%;
+        max-width: 100%;
+      }
+      .lang-switch { order: 1; }
+      .theme-toggle { order: 2; }
+      .header-tag {
+        order: 3;
+        width: 100%; /* Заставляет тег перенестись на новую строку */
+        text-align: center;
+        margin-top: 4px;
+      }
+
       .about-leader { flex-direction: column; text-align: center; padding: 30px 20px; }
       .leader-info p { margin: 0 auto 12px; }
-      .hero-actions { flex-direction: column; align-items: center; width: 100%; }
-      .hero-btn { width: 100%; max-width: 320px; }
+      
+      /* Кнопки в hero на мобильном */
+      .hero-actions { 
+        gap: 8px; /* Чуть меньше зазор */
+      }
+      .hero-btn {
+        font-size: 12px; /* Еще меньше шрифт для мобилки */
+        padding: 10px 6px;
+      }
+      .hero-btn i { font-size: 14px; }
     }
     @media(max-width:600px){
       .hero-left h1 { font-size: 26px; }
@@ -454,18 +479,15 @@
       </a>
 
       <div class="header-controls">
-        <!-- Язык слева -->
         <div class="lang-switch" id="langSwitcher">
           <a data-lang="ru"><span class="flag">🇷🇺</span> RU</a>
           <a data-lang="uz"><span class="flag">🇺🇿</span> UZ</a>
           <a data-lang="en"><span class="flag">🇬🇧</span> EN</a>
         </div>
         
-        <!-- Ташкент с 2019 по центру -->
-        <span class="header-tag" data-i18n="header-tag">Toshkent 2019 dan</span>
-        
-        <!-- Тема справа -->
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+
+        <span class="header-tag" data-i18n="header-tag">Toshkent 2019 dan</span>
       </div>
     </div>
   </header>
@@ -476,6 +498,7 @@
         <div class="hero-left">
           <h1><i class="fas fa-tools"></i> <span data-i18n="hero-title">Deraza ta'miri, chivin to‘rlari, jalyuzi, konditsionerlar</span></h1>
           <p data-i18n="hero-desc">Toshkentda deraza ta'miri, chivin to‘rlari, jalyuzi va konditsionerlar. Bepul o‘lchov, 1 yil kafolat.</p>
+          
           <div class="hero-actions">
             <span class="hero-btn"><i class="fas fa-ruler"></i> <span data-i18n="hero-btn1">Bepul o‘lchov</span></span>
             <span class="hero-btn"><i class="fas fa-check-circle"></i> <span data-i18n="hero-btn2">1 yil kafolat</span></span>
@@ -549,7 +572,6 @@
             </div>
             <div class="form-group">
               <label for="nameInput" data-i18n="form-name">Ismingiz</label>
-              <!-- Добавлен data-i18n-placeholder для перевода плейсхолдера -->
               <input type="text" id="nameInput" name="name" placeholder="Ismingiz" data-i18n-placeholder="form-name-ph" required>
             </div>
             <div class="form-group">
@@ -686,7 +708,7 @@
         "form-opt3": "Ремонт окон",
         "form-opt4": "Жалюзи",
         "form-name": "Ваше имя",
-        "form-name-ph": "Ваше имя", /* Перевод плейсхолдера */
+        "form-name-ph": "Ваше имя",
         "form-phone": "Номер телефона",
         "form-submit": "Отправить заявку",
         "form-agree": "Нажимая кнопку, вы соглашаетесь с обработкой персональных данных",
@@ -745,7 +767,7 @@
         "form-opt3": "Deraza ta'miri",
         "form-opt4": "Jalyuzi",
         "form-name": "Ismingiz",
-        "form-name-ph": "Ismingiz", /* Перевод плейсхолдера */
+        "form-name-ph": "Ismingiz",
         "form-phone": "Telefon raqam",
         "form-submit": "Arizani yuborish",
         "form-agree": "Tugmani bosish orqali siz shaxsiy ma'lumotlarni qayta ishlashga rozilik bildirasiz",
@@ -804,7 +826,7 @@
         "form-opt3": "Window repair",
         "form-opt4": "Blinds",
         "form-name": "Your name",
-        "form-name-ph": "Your name", /* Перевод плейсхолдера */
+        "form-name-ph": "Your name",
         "form-phone": "Phone number",
         "form-submit": "Submit request",
         "form-agree": "By clicking the button, you agree to the processing of personal data",
@@ -862,13 +884,11 @@
 
       const dict = translations[lang] || translations[DEFAULT_LANG];
       
-      // Перевод текста
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
         if (dict[key] != null) el.textContent = dict[key];
       });
 
-      // Перевод плейсхолдеров (подсказок в полях ввода)
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.dataset.i18nPlaceholder;
         if (dict[key] != null) el.placeholder = dict[key];
